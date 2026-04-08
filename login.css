@@ -117,61 +117,84 @@
     margin-right: 5px;
 }
 /* شاشات الموبايل (أقل من 768 بيكسل) */
+/* الإعدادات الأساسية للموبايل */
 @media screen and (max-width: 768px) {
     
-    /* 1. الشريط الأسود اللي فوق: نصغره أو نخفي الروابط الكتير */
-    .top-links {
-        display: none; /* بنخفي الروابط الصغيره عشان الزحمة */
-    }
-    
+    /* 1. الشريط الأسود اللي فوق: نخليه بسيط جداً */
     .top-nav .container {
-        justify-content: center; /* بنخلي "تسجيل الدخول" في النص */
+        justify-content: center; /* سنتر الكلام */
+    }
+    .top-links {
+        display: none; /* إخفاء روابط PLUS و STORE في الموبايل لعدم الزحمة */
     }
 
-    /* 2. الهيدر الأبيض الرئيسي */
-    .main-nav {
-        height: 70px; /* بنقلل الارتفاع شوية */
-    }
-
+    /* 2. الهيدر الأبيض الرئيسي: توزيع ثلاثي واضح */
     .container-nav {
-        justify-content: space-between;
-        padding: 0 15px;
+        display: flex;
+        justify-content: space-between; /* عنصر يمين، عنصر نص، عنصر شمال */
+        align-items: center;
+        padding: 0 10px;
+        height: 70px;
     }
 
-    /* 3. البحث: في الموبايل لازم يصغر أو يختفي ويظهر كأيقونة */
-    .search-section {
-        position: static; /* بنشيل الـ absolute عشان ميركبش فوق اللوجو */
-        transform: none;
-        order: 2; /* ترتيبه في النص */
-    }
-
-    .search-wrapper {
-        width: 120px; /* بنصغره جداً على الموبايل */
-        padding: 5px 10px;
-    }
-
-    #searchInput {
-        font-size: 11px;
-    }
-
-    /* 4. اللوجو: نصغره عشان مياكلش الشاشة */
-    .royal-logo {
-        height: 60px;
-        margin-top: 5px;
-        order: 1; /* على اليمين */
-    }
-
-    /* 5. المنيو (الروابط): بنخفيها في الموبايل ونعتمد على الـ 3 شرط */
-    .nav-menu {
-        display: none; /* الروابط زي (NEWS, TEAM) بتختفي وبتدخل جوه المنيو الجانبية */
-    }
-
+    /* 3. الثلاث شرط (اليمين): نكبرهم ونبينهم */
     .menu-icon {
-        order: 3; /* الـ 3 شرط على الشمال */
+        display: flex !important; /* تأكيد ظهورها */
+        order: 1; /* أول عنصر على اليمين */
+        margin: 0;
+        z-index: 100;
+    }
+    .menu-icon span {
+        width: 25px;
+        height: 3px;
+        background: #000;
+        margin: 2px 0;
     }
 
-    /* 6. الـ Hero Section (الصورة الكبيرة) */
+    /* 4. اللوجو (المنتصف): نخليه في النص بالظبط */
+    .logo-sec {
+        order: 2;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .royal-logo {
+        height: 55px; /* صغرناه شوية عشان الموبايل */
+        margin-top: 0;
+        transform: none;
+    }
+
+    /* 5. البحث (الشمال): يظهر كأيقونة أو بوكس صغير جداً */
+    .search-section {
+        order: 3; /* آخر عنصر على الشمال */
+        display: flex;
+        justify-content: flex-end;
+    }
+    .search-wrapper {
+        width: 100px; /* بوكس صغير جداً */
+        padding: 5px;
+    }
+    #searchInput {
+        font-size: 10px;
+    }
+
+    /* 6. إخفاء المنيو العريضة: دي أهم خطوة عشان الزراير متبوظش */
+    .nav-menu {
+        display: none !important; /* بنخفي (News, Trophies, Team) من الهيدر */
+    }
+
+    /* 7. الـ Hero Section (الصورة اللي تحت الهيدر) */
     .hero-text h1 {
-        font-size: 35px; /* بنصغر الخط عشان ميبقاش أكبر من الشاشة */
+        font-size: 30px !important; /* تصغير العنوان الكبير */
+        line-height: 1.2;
+    }
+    .hero-btns {
+        display: flex;
+        flex-direction: column; /* الزراير تحت بعض في الموبايل */
+        gap: 10px;
+    }
+    .hero-btns a {
+        padding: 10px 20px;
+        font-size: 14px;
     }
 }
