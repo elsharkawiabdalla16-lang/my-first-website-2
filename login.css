@@ -1,0 +1,177 @@
+/* تنسيق صفحة الدخول الفخمة */
+.login-page-bg {
+    background: #fdfdfd; /* خلفية بيضاء صريحة وفخمة */
+    min-height: 100vh;
+}
+
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 80px; /* مسافة من الهيدر */
+}
+
+.login-card {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    padding: 50px;
+    border: 1px solid #000; /* حدود سوداء حادة زي ريال مدريد */
+    text-align: center;
+}
+
+.login-brand img {
+    height: 80px;
+    margin-bottom: 20px;
+}
+
+.login-brand h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+/* ستايل الـ Floating Labels */
+.input-field {
+    position: relative;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1px solid #ccc; /* خط تحت المدخلات فقط */
+    outline: none;
+    font-weight: bold;
+    font-size: 14px;
+    background: transparent;
+    transition: 0.3s;
+}
+
+.input-field label {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    color: #999;
+    font-weight: 700;
+    font-size: 12px;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+/* حركة الأنيميشن عند الكتابة */
+.input-field input:focus, 
+.input-field input:valid {
+    border-bottom: 2px solid #ff0000; /* خط أحمر أهلاوي عند الكتابة */
+}
+
+.input-field input:focus + label, 
+.input-field input:valid + label {
+    top: -15px;
+    font-size: 10px;
+    color: #000;
+}
+
+.login-helpers {
+    text-align: right;
+    margin-bottom: 30px;
+}
+
+.login-helpers a {
+    color: #000;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.login-btn-main {
+    width: 100%;
+    padding: 18px;
+    background: #000;
+    color: #fff;
+    border: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.login-btn-main:hover {
+    background: #ff0000; /* تغيير اللون للأحمر عند اللمس */
+    transform: scale(1.02);
+}
+
+.login-footer {
+    margin-top: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #666;
+}
+
+.login-footer a {
+    color: #ff0000;
+    text-decoration: none;
+    margin-right: 5px;
+}
+/* شاشات الموبايل (أقل من 768 بيكسل) */
+@media screen and (max-width: 768px) {
+    
+    /* 1. الشريط الأسود اللي فوق: نصغره أو نخفي الروابط الكتير */
+    .top-links {
+        display: none; /* بنخفي الروابط الصغيره عشان الزحمة */
+    }
+    
+    .top-nav .container {
+        justify-content: center; /* بنخلي "تسجيل الدخول" في النص */
+    }
+
+    /* 2. الهيدر الأبيض الرئيسي */
+    .main-nav {
+        height: 70px; /* بنقلل الارتفاع شوية */
+    }
+
+    .container-nav {
+        justify-content: space-between;
+        padding: 0 15px;
+    }
+
+    /* 3. البحث: في الموبايل لازم يصغر أو يختفي ويظهر كأيقونة */
+    .search-section {
+        position: static; /* بنشيل الـ absolute عشان ميركبش فوق اللوجو */
+        transform: none;
+        order: 2; /* ترتيبه في النص */
+    }
+
+    .search-wrapper {
+        width: 120px; /* بنصغره جداً على الموبايل */
+        padding: 5px 10px;
+    }
+
+    #searchInput {
+        font-size: 11px;
+    }
+
+    /* 4. اللوجو: نصغره عشان مياكلش الشاشة */
+    .royal-logo {
+        height: 60px;
+        margin-top: 5px;
+        order: 1; /* على اليمين */
+    }
+
+    /* 5. المنيو (الروابط): بنخفيها في الموبايل ونعتمد على الـ 3 شرط */
+    .nav-menu {
+        display: none; /* الروابط زي (NEWS, TEAM) بتختفي وبتدخل جوه المنيو الجانبية */
+    }
+
+    .menu-icon {
+        order: 3; /* الـ 3 شرط على الشمال */
+    }
+
+    /* 6. الـ Hero Section (الصورة الكبيرة) */
+    .hero-text h1 {
+        font-size: 35px; /* بنصغر الخط عشان ميبقاش أكبر من الشاشة */
+    }
+}
